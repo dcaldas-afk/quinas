@@ -1,4 +1,5 @@
 SABLE = quinas.sable
+SABLECC = java -jar lib/sablecc.jar
 SRC = src/quinas
 BIN = bin
 
@@ -24,7 +25,7 @@ GERACAO = $(wildcard $(SRC)/geracaoCodigo/*.java)
 LOG = Tree.txt
 
 all:
-	sablecc $(SABLE) -d src
+	$(SABLECC) $(SABLE) -d src
 	mkdir -p $(BIN)
 	javac -encoding UTF-8 -cp $(BIN) -d $(BIN) -sourcepath src $(MAIN) $(DUMPER) $(PRINTER) $(DISP) $(TESTER) $(SEMANTIC) $(GERACAO)
 	mkdir -p $(LEXER_DIR) $(PARSER_DIR)
