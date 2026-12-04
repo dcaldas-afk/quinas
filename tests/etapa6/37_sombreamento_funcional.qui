@@ -1,0 +1,3 @@
+[numero Dobro[numero xx] : [xx . 2]]
+[numero Aplica[numero Dobro[numero] | numero xx] : [Dobro[xx]]]
+++ [numero Principal[] : [Aplica[Cosseno | 0]]]

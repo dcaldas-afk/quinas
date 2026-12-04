@@ -99,18 +99,6 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAUnicoParametros(AUnicoParametros node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAVariosParametros(AVariosParametros node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
     public void caseAPrimitivoParametro(APrimitivoParametro node)
     {
         defaultCase(node);
@@ -129,18 +117,6 @@ public class AnalysisAdapter implements Analysis
     }
 
     @Override
-    public void caseAUnicoParametrosAssinatura(AUnicoParametrosAssinatura node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAVariosParametrosAssinatura(AVariosParametrosAssinatura node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
     public void caseAPrimitivoParametroAssinatura(APrimitivoParametroAssinatura node)
     {
         defaultCase(node);
@@ -154,18 +130,6 @@ public class AnalysisAdapter implements Analysis
 
     @Override
     public void caseADefinicaoDeclaracaoConstante(ADefinicaoDeclaracaoConstante node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAUnicoArgumentos(AUnicoArgumentos node)
-    {
-        defaultCase(node);
-    }
-
-    @Override
-    public void caseAVariosArgumentos(AVariosArgumentos node)
     {
         defaultCase(node);
     }

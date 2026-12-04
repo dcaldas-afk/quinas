@@ -2,6 +2,7 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
@@ -10,7 +11,7 @@ public final class ADefinicaoFuncao extends PFuncao
     private TDeclarFunct _declarFunct_;
     private PTipo _tipo_;
     private TIdFuncao _idFuncao_;
-    private PParametros _parametros_;
+    private final LinkedList<PParametro> _parametro_ = new LinkedList<PParametro>();
     private PExp _exp_;
 
     public ADefinicaoFuncao()
@@ -22,7 +23,7 @@ public final class ADefinicaoFuncao extends PFuncao
         @SuppressWarnings("hiding") TDeclarFunct _declarFunct_,
         @SuppressWarnings("hiding") PTipo _tipo_,
         @SuppressWarnings("hiding") TIdFuncao _idFuncao_,
-        @SuppressWarnings("hiding") PParametros _parametros_,
+        @SuppressWarnings("hiding") List<?> _parametro_,
         @SuppressWarnings("hiding") PExp _exp_)
     {
         // Constructor
@@ -32,7 +33,7 @@ public final class ADefinicaoFuncao extends PFuncao
 
         setIdFuncao(_idFuncao_);
 
-        setParametros(_parametros_);
+        setParametro(_parametro_);
 
         setExp(_exp_);
 
@@ -45,7 +46,7 @@ public final class ADefinicaoFuncao extends PFuncao
             cloneNode(this._declarFunct_),
             cloneNode(this._tipo_),
             cloneNode(this._idFuncao_),
-            cloneNode(this._parametros_),
+            cloneList(this._parametro_),
             cloneNode(this._exp_));
     }
 
@@ -130,29 +131,30 @@ public final class ADefinicaoFuncao extends PFuncao
         this._idFuncao_ = node;
     }
 
-    public PParametros getParametros()
+    public LinkedList<PParametro> getParametro()
     {
-        return this._parametros_;
+        return this._parametro_;
     }
 
-    public void setParametros(PParametros node)
+    public void setParametro(List<?> list)
     {
-        if(this._parametros_ != null)
+        for(PParametro e : this._parametro_)
         {
-            this._parametros_.parent(null);
+            e.parent(null);
         }
+        this._parametro_.clear();
 
-        if(node != null)
+        for(Object obj_e : list)
         {
-            if(node.parent() != null)
+            PParametro e = (PParametro) obj_e;
+            if(e.parent() != null)
             {
-                node.parent().removeChild(node);
+                e.parent().removeChild(e);
             }
 
-            node.parent(this);
+            e.parent(this);
+            this._parametro_.add(e);
         }
-
-        this._parametros_ = node;
     }
 
     public PExp getExp()
@@ -187,7 +189,7 @@ public final class ADefinicaoFuncao extends PFuncao
             + toString(this._declarFunct_)
             + toString(this._tipo_)
             + toString(this._idFuncao_)
-            + toString(this._parametros_)
+            + toString(this._parametro_)
             + toString(this._exp_);
     }
 
@@ -213,9 +215,8 @@ public final class ADefinicaoFuncao extends PFuncao
             return;
         }
 
-        if(this._parametros_ == child)
+        if(this._parametro_.remove(child))
         {
-            this._parametros_ = null;
             return;
         }
 
@@ -250,10 +251,22 @@ public final class ADefinicaoFuncao extends PFuncao
             return;
         }
 
-        if(this._parametros_ == oldChild)
+        for(ListIterator<PParametro> i = this._parametro_.listIterator(); i.hasNext();)
         {
-            setParametros((PParametros) newChild);
-            return;
+            if(i.next() == oldChild)
+            {
+                if(newChild != null)
+                {
+                    i.set((PParametro) newChild);
+                    newChild.parent(this);
+                    oldChild.parent(null);
+                    return;
+                }
+
+                i.remove();
+                oldChild.parent(null);
+                return;
+            }
         }
 
         if(this._exp_ == oldChild)

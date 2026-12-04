@@ -1,0 +1,2 @@
+[numero Fatorial[numero nn] : [[|| nn == 0 = 1 || # = nn . Fatorial[nn - 1]]]]
+++ [numero Principal[] : [Fatorial[5]]]

@@ -1,0 +1,3 @@
+[numero Valor[] : [3]]
+[numero Aplica[numero Op[]] : [Op[]]]
+++ [numero Principal[] : [Aplica[Valor]]]

@@ -1,0 +1,3 @@
+[booleano Testar[numero xx] : [V]]
+[numero Aplica[numero Op[numero]] : [Op[1]]]
+++ [numero Principal[] : [Aplica[Testar]]]

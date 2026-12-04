@@ -2,6 +2,7 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
@@ -9,7 +10,7 @@ public final class ADefinicaoAssinatura extends PAssinatura
 {
     private PTipo _tipo_;
     private TIdFuncao _idFuncao_;
-    private PParametrosAssinatura _parametrosAssinatura_;
+    private final LinkedList<PParametroAssinatura> _parametroAssinatura_ = new LinkedList<PParametroAssinatura>();
 
     public ADefinicaoAssinatura()
     {
@@ -19,14 +20,14 @@ public final class ADefinicaoAssinatura extends PAssinatura
     public ADefinicaoAssinatura(
         @SuppressWarnings("hiding") PTipo _tipo_,
         @SuppressWarnings("hiding") TIdFuncao _idFuncao_,
-        @SuppressWarnings("hiding") PParametrosAssinatura _parametrosAssinatura_)
+        @SuppressWarnings("hiding") List<?> _parametroAssinatura_)
     {
         // Constructor
         setTipo(_tipo_);
 
         setIdFuncao(_idFuncao_);
 
-        setParametrosAssinatura(_parametrosAssinatura_);
+        setParametroAssinatura(_parametroAssinatura_);
 
     }
 
@@ -36,7 +37,7 @@ public final class ADefinicaoAssinatura extends PAssinatura
         return new ADefinicaoAssinatura(
             cloneNode(this._tipo_),
             cloneNode(this._idFuncao_),
-            cloneNode(this._parametrosAssinatura_));
+            cloneList(this._parametroAssinatura_));
     }
 
     @Override
@@ -95,29 +96,30 @@ public final class ADefinicaoAssinatura extends PAssinatura
         this._idFuncao_ = node;
     }
 
-    public PParametrosAssinatura getParametrosAssinatura()
+    public LinkedList<PParametroAssinatura> getParametroAssinatura()
     {
-        return this._parametrosAssinatura_;
+        return this._parametroAssinatura_;
     }
 
-    public void setParametrosAssinatura(PParametrosAssinatura node)
+    public void setParametroAssinatura(List<?> list)
     {
-        if(this._parametrosAssinatura_ != null)
+        for(PParametroAssinatura e : this._parametroAssinatura_)
         {
-            this._parametrosAssinatura_.parent(null);
+            e.parent(null);
         }
+        this._parametroAssinatura_.clear();
 
-        if(node != null)
+        for(Object obj_e : list)
         {
-            if(node.parent() != null)
+            PParametroAssinatura e = (PParametroAssinatura) obj_e;
+            if(e.parent() != null)
             {
-                node.parent().removeChild(node);
+                e.parent().removeChild(e);
             }
 
-            node.parent(this);
+            e.parent(this);
+            this._parametroAssinatura_.add(e);
         }
-
-        this._parametrosAssinatura_ = node;
     }
 
     @Override
@@ -126,7 +128,7 @@ public final class ADefinicaoAssinatura extends PAssinatura
         return ""
             + toString(this._tipo_)
             + toString(this._idFuncao_)
-            + toString(this._parametrosAssinatura_);
+            + toString(this._parametroAssinatura_);
     }
 
     @Override
@@ -145,9 +147,8 @@ public final class ADefinicaoAssinatura extends PAssinatura
             return;
         }
 
-        if(this._parametrosAssinatura_ == child)
+        if(this._parametroAssinatura_.remove(child))
         {
-            this._parametrosAssinatura_ = null;
             return;
         }
 
@@ -170,10 +171,22 @@ public final class ADefinicaoAssinatura extends PAssinatura
             return;
         }
 
-        if(this._parametrosAssinatura_ == oldChild)
+        for(ListIterator<PParametroAssinatura> i = this._parametroAssinatura_.listIterator(); i.hasNext();)
         {
-            setParametrosAssinatura((PParametrosAssinatura) newChild);
-            return;
+            if(i.next() == oldChild)
+            {
+                if(newChild != null)
+                {
+                    i.set((PParametroAssinatura) newChild);
+                    newChild.parent(this);
+                    oldChild.parent(null);
+                    return;
+                }
+
+                i.remove();
+                oldChild.parent(null);
+                return;
+            }
         }
 
         throw new RuntimeException("Not a child.");

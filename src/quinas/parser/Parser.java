@@ -633,13 +633,16 @@ public class Parser
         @SuppressWarnings("unused") Object nullNode2 = null;
         PTipo ptipoNode3;
         TIdFuncao tidfuncaoNode4;
-        @SuppressWarnings("unused") Object nullNode5 = null;
+        LinkedList<Object> listNode5 = new LinkedList<Object>();
         PExp pexpNode6;
         ptipoNode3 = (PTipo)nodeArrayList2.get(0);
         tidfuncaoNode4 = (TIdFuncao)nodeArrayList3.get(0);
+        {
+            // Block
+        }
         pexpNode6 = (PExp)nodeArrayList8.get(0);
 
-        pfuncaoNode1 = new ADefinicaoFuncao(null, ptipoNode3, tidfuncaoNode4, null, pexpNode6);
+        pfuncaoNode1 = new ADefinicaoFuncao(null, ptipoNode3, tidfuncaoNode4, listNode5, pexpNode6);
         }
 	nodeList.add(pfuncaoNode1);
         return nodeList;
@@ -669,14 +672,17 @@ public class Parser
         TDeclarFunct tdeclarfunctNode2;
         PTipo ptipoNode3;
         TIdFuncao tidfuncaoNode4;
-        @SuppressWarnings("unused") Object nullNode5 = null;
+        LinkedList<Object> listNode5 = new LinkedList<Object>();
         PExp pexpNode6;
         tdeclarfunctNode2 = (TDeclarFunct)nodeArrayList1.get(0);
         ptipoNode3 = (PTipo)nodeArrayList3.get(0);
         tidfuncaoNode4 = (TIdFuncao)nodeArrayList4.get(0);
+        {
+            // Block
+        }
         pexpNode6 = (PExp)nodeArrayList9.get(0);
 
-        pfuncaoNode1 = new ADefinicaoFuncao(tdeclarfunctNode2, ptipoNode3, tidfuncaoNode4, null, pexpNode6);
+        pfuncaoNode1 = new ADefinicaoFuncao(tdeclarfunctNode2, ptipoNode3, tidfuncaoNode4, listNode5, pexpNode6);
         }
 	nodeList.add(pfuncaoNode1);
         return nodeList;
@@ -706,14 +712,22 @@ public class Parser
         @SuppressWarnings("unused") Object nullNode2 = null;
         PTipo ptipoNode3;
         TIdFuncao tidfuncaoNode4;
-        PParametros pparametrosNode5;
-        PExp pexpNode6;
+        LinkedList<Object> listNode6 = new LinkedList<Object>();
+        PExp pexpNode7;
         ptipoNode3 = (PTipo)nodeArrayList2.get(0);
         tidfuncaoNode4 = (TIdFuncao)nodeArrayList3.get(0);
-        pparametrosNode5 = (PParametros)nodeArrayList5.get(0);
-        pexpNode6 = (PExp)nodeArrayList9.get(0);
+        {
+            // Block
+        LinkedList<Object> listNode5 = new LinkedList<Object>();
+        listNode5 = (LinkedList)nodeArrayList5.get(0);
+	if(listNode5 != null)
+	{
+	  listNode6.addAll(listNode5);
+	}
+        }
+        pexpNode7 = (PExp)nodeArrayList9.get(0);
 
-        pfuncaoNode1 = new ADefinicaoFuncao(null, ptipoNode3, tidfuncaoNode4, pparametrosNode5, pexpNode6);
+        pfuncaoNode1 = new ADefinicaoFuncao(null, ptipoNode3, tidfuncaoNode4, listNode6, pexpNode7);
         }
 	nodeList.add(pfuncaoNode1);
         return nodeList;
@@ -744,15 +758,23 @@ public class Parser
         TDeclarFunct tdeclarfunctNode2;
         PTipo ptipoNode3;
         TIdFuncao tidfuncaoNode4;
-        PParametros pparametrosNode5;
-        PExp pexpNode6;
+        LinkedList<Object> listNode6 = new LinkedList<Object>();
+        PExp pexpNode7;
         tdeclarfunctNode2 = (TDeclarFunct)nodeArrayList1.get(0);
         ptipoNode3 = (PTipo)nodeArrayList3.get(0);
         tidfuncaoNode4 = (TIdFuncao)nodeArrayList4.get(0);
-        pparametrosNode5 = (PParametros)nodeArrayList6.get(0);
-        pexpNode6 = (PExp)nodeArrayList10.get(0);
+        {
+            // Block
+        LinkedList<Object> listNode5 = new LinkedList<Object>();
+        listNode5 = (LinkedList)nodeArrayList6.get(0);
+	if(listNode5 != null)
+	{
+	  listNode6.addAll(listNode5);
+	}
+        }
+        pexpNode7 = (PExp)nodeArrayList10.get(0);
 
-        pfuncaoNode1 = new ADefinicaoFuncao(tdeclarfunctNode2, ptipoNode3, tidfuncaoNode4, pparametrosNode5, pexpNode6);
+        pfuncaoNode1 = new ADefinicaoFuncao(tdeclarfunctNode2, ptipoNode3, tidfuncaoNode4, listNode6, pexpNode7);
         }
 	nodeList.add(pfuncaoNode1);
         return nodeList;
@@ -806,15 +828,17 @@ public class Parser
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
-        PParametros pparametrosNode1;
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
             // Block
-        PParametro pparametroNode2;
-        pparametroNode2 = (PParametro)nodeArrayList1.get(0);
-
-        pparametrosNode1 = new AUnicoParametros(pparametroNode2);
+        PParametro pparametroNode1;
+        pparametroNode1 = (PParametro)nodeArrayList1.get(0);
+	if(pparametroNode1 != null)
+	{
+	  listNode2.add(pparametroNode1);
+	}
         }
-	nodeList.add(pparametrosNode1);
+	nodeList.add(listNode2);
         return nodeList;
     }
 
@@ -828,17 +852,23 @@ public class Parser
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
-        PParametros pparametrosNode1;
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
             // Block
-        PParametros pparametrosNode2;
-        PParametro pparametroNode3;
-        pparametrosNode2 = (PParametros)nodeArrayList1.get(0);
-        pparametroNode3 = (PParametro)nodeArrayList3.get(0);
-
-        pparametrosNode1 = new AVariosParametros(pparametrosNode2, pparametroNode3);
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
+        PParametro pparametroNode2;
+        listNode1 = (LinkedList)nodeArrayList1.get(0);
+        pparametroNode2 = (PParametro)nodeArrayList3.get(0);
+	if(listNode1 != null)
+	{
+	  listNode3.addAll(listNode1);
+	}
+	if(pparametroNode2 != null)
+	{
+	  listNode3.add(pparametroNode2);
+	}
         }
-	nodeList.add(pparametrosNode1);
+	nodeList.add(listNode3);
         return nodeList;
     }
 
@@ -901,11 +931,14 @@ public class Parser
             // Block
         PTipo ptipoNode2;
         TIdFuncao tidfuncaoNode3;
-        @SuppressWarnings("unused") Object nullNode4 = null;
+        LinkedList<Object> listNode4 = new LinkedList<Object>();
         ptipoNode2 = (PTipo)nodeArrayList1.get(0);
         tidfuncaoNode3 = (TIdFuncao)nodeArrayList2.get(0);
+        {
+            // Block
+        }
 
-        passinaturaNode1 = new ADefinicaoAssinatura(ptipoNode2, tidfuncaoNode3, null);
+        passinaturaNode1 = new ADefinicaoAssinatura(ptipoNode2, tidfuncaoNode3, listNode4);
         }
 	nodeList.add(passinaturaNode1);
         return nodeList;
@@ -928,12 +961,20 @@ public class Parser
             // Block
         PTipo ptipoNode2;
         TIdFuncao tidfuncaoNode3;
-        PParametrosAssinatura pparametrosassinaturaNode4;
+        LinkedList<Object> listNode5 = new LinkedList<Object>();
         ptipoNode2 = (PTipo)nodeArrayList1.get(0);
         tidfuncaoNode3 = (TIdFuncao)nodeArrayList2.get(0);
-        pparametrosassinaturaNode4 = (PParametrosAssinatura)nodeArrayList4.get(0);
+        {
+            // Block
+        LinkedList<Object> listNode4 = new LinkedList<Object>();
+        listNode4 = (LinkedList)nodeArrayList4.get(0);
+	if(listNode4 != null)
+	{
+	  listNode5.addAll(listNode4);
+	}
+        }
 
-        passinaturaNode1 = new ADefinicaoAssinatura(ptipoNode2, tidfuncaoNode3, pparametrosassinaturaNode4);
+        passinaturaNode1 = new ADefinicaoAssinatura(ptipoNode2, tidfuncaoNode3, listNode5);
         }
 	nodeList.add(passinaturaNode1);
         return nodeList;
@@ -947,15 +988,17 @@ public class Parser
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
-        PParametrosAssinatura pparametrosassinaturaNode1;
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
             // Block
-        PParametroAssinatura pparametroassinaturaNode2;
-        pparametroassinaturaNode2 = (PParametroAssinatura)nodeArrayList1.get(0);
-
-        pparametrosassinaturaNode1 = new AUnicoParametrosAssinatura(pparametroassinaturaNode2);
+        PParametroAssinatura pparametroassinaturaNode1;
+        pparametroassinaturaNode1 = (PParametroAssinatura)nodeArrayList1.get(0);
+	if(pparametroassinaturaNode1 != null)
+	{
+	  listNode2.add(pparametroassinaturaNode1);
+	}
         }
-	nodeList.add(pparametrosassinaturaNode1);
+	nodeList.add(listNode2);
         return nodeList;
     }
 
@@ -969,17 +1012,23 @@ public class Parser
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
-        PParametrosAssinatura pparametrosassinaturaNode1;
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
             // Block
-        PParametrosAssinatura pparametrosassinaturaNode2;
-        PParametroAssinatura pparametroassinaturaNode3;
-        pparametrosassinaturaNode2 = (PParametrosAssinatura)nodeArrayList1.get(0);
-        pparametroassinaturaNode3 = (PParametroAssinatura)nodeArrayList3.get(0);
-
-        pparametrosassinaturaNode1 = new AVariosParametrosAssinatura(pparametrosassinaturaNode2, pparametroassinaturaNode3);
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
+        PParametroAssinatura pparametroassinaturaNode2;
+        listNode1 = (LinkedList)nodeArrayList1.get(0);
+        pparametroassinaturaNode2 = (PParametroAssinatura)nodeArrayList3.get(0);
+	if(listNode1 != null)
+	{
+	  listNode3.addAll(listNode1);
+	}
+	if(pparametroassinaturaNode2 != null)
+	{
+	  listNode3.add(pparametroassinaturaNode2);
+	}
         }
-	nodeList.add(pparametrosassinaturaNode1);
+	nodeList.add(listNode3);
         return nodeList;
     }
 
@@ -1100,10 +1149,13 @@ public class Parser
         {
             // Block
         TIdFuncao tidfuncaoNode2;
-        @SuppressWarnings("unused") Object nullNode3 = null;
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         tidfuncaoNode2 = (TIdFuncao)nodeArrayList1.get(0);
+        {
+            // Block
+        }
 
-        pexpNode1 = new AChamadaExp(tidfuncaoNode2, null);
+        pexpNode1 = new AChamadaExp(tidfuncaoNode2, listNode3);
         }
 	nodeList.add(pexpNode1);
         return nodeList;
@@ -1124,11 +1176,19 @@ public class Parser
         {
             // Block
         TIdFuncao tidfuncaoNode2;
-        PArgumentos pargumentosNode3;
+        LinkedList<Object> listNode4 = new LinkedList<Object>();
         tidfuncaoNode2 = (TIdFuncao)nodeArrayList1.get(0);
-        pargumentosNode3 = (PArgumentos)nodeArrayList3.get(0);
+        {
+            // Block
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
+        listNode3 = (LinkedList)nodeArrayList3.get(0);
+	if(listNode3 != null)
+	{
+	  listNode4.addAll(listNode3);
+	}
+        }
 
-        pexpNode1 = new AChamadaExp(tidfuncaoNode2, pargumentosNode3);
+        pexpNode1 = new AChamadaExp(tidfuncaoNode2, listNode4);
         }
 	nodeList.add(pexpNode1);
         return nodeList;
@@ -1142,15 +1202,17 @@ public class Parser
         @SuppressWarnings("hiding") ArrayList<Object> nodeList = new ArrayList<Object>();
 
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
-        PArgumentos pargumentosNode1;
+        LinkedList<Object> listNode2 = new LinkedList<Object>();
         {
             // Block
-        PArgumento pargumentoNode2;
-        pargumentoNode2 = (PArgumento)nodeArrayList1.get(0);
-
-        pargumentosNode1 = new AUnicoArgumentos(pargumentoNode2);
+        PArgumento pargumentoNode1;
+        pargumentoNode1 = (PArgumento)nodeArrayList1.get(0);
+	if(pargumentoNode1 != null)
+	{
+	  listNode2.add(pargumentoNode1);
+	}
         }
-	nodeList.add(pargumentosNode1);
+	nodeList.add(listNode2);
         return nodeList;
     }
 
@@ -1164,17 +1226,23 @@ public class Parser
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList3 = pop();
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList2 = pop();
         @SuppressWarnings("unused") ArrayList<Object> nodeArrayList1 = pop();
-        PArgumentos pargumentosNode1;
+        LinkedList<Object> listNode3 = new LinkedList<Object>();
         {
             // Block
-        PArgumentos pargumentosNode2;
-        PArgumento pargumentoNode3;
-        pargumentosNode2 = (PArgumentos)nodeArrayList1.get(0);
-        pargumentoNode3 = (PArgumento)nodeArrayList3.get(0);
-
-        pargumentosNode1 = new AVariosArgumentos(pargumentosNode2, pargumentoNode3);
+        LinkedList<Object> listNode1 = new LinkedList<Object>();
+        PArgumento pargumentoNode2;
+        listNode1 = (LinkedList)nodeArrayList1.get(0);
+        pargumentoNode2 = (PArgumento)nodeArrayList3.get(0);
+	if(listNode1 != null)
+	{
+	  listNode3.addAll(listNode1);
+	}
+	if(pargumentoNode2 != null)
+	{
+	  listNode3.add(pargumentoNode2);
+	}
         }
-	nodeList.add(pargumentosNode1);
+	nodeList.add(listNode3);
         return nodeList;
     }
 

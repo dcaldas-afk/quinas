@@ -79,9 +79,13 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
         {
             node.getExp().apply(this);
         }
-        if(node.getParametros() != null)
         {
-            node.getParametros().apply(this);
+            List<PParametro> copy = new ArrayList<PParametro>(node.getParametro());
+            Collections.reverse(copy);
+            for(PParametro e : copy)
+            {
+                e.apply(this);
+            }
         }
         if(node.getIdFuncao() != null)
         {
@@ -138,52 +142,6 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
             node.getTipoBooleano().apply(this);
         }
         outABooleanoTipo(node);
-    }
-
-    public void inAUnicoParametros(AUnicoParametros node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAUnicoParametros(AUnicoParametros node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAUnicoParametros(AUnicoParametros node)
-    {
-        inAUnicoParametros(node);
-        if(node.getParametro() != null)
-        {
-            node.getParametro().apply(this);
-        }
-        outAUnicoParametros(node);
-    }
-
-    public void inAVariosParametros(AVariosParametros node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAVariosParametros(AVariosParametros node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAVariosParametros(AVariosParametros node)
-    {
-        inAVariosParametros(node);
-        if(node.getParametro() != null)
-        {
-            node.getParametro().apply(this);
-        }
-        if(node.getParametros() != null)
-        {
-            node.getParametros().apply(this);
-        }
-        outAVariosParametros(node);
     }
 
     public void inAPrimitivoParametro(APrimitivoParametro node)
@@ -246,9 +204,13 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
     public void caseADefinicaoAssinatura(ADefinicaoAssinatura node)
     {
         inADefinicaoAssinatura(node);
-        if(node.getParametrosAssinatura() != null)
         {
-            node.getParametrosAssinatura().apply(this);
+            List<PParametroAssinatura> copy = new ArrayList<PParametroAssinatura>(node.getParametroAssinatura());
+            Collections.reverse(copy);
+            for(PParametroAssinatura e : copy)
+            {
+                e.apply(this);
+            }
         }
         if(node.getIdFuncao() != null)
         {
@@ -259,52 +221,6 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
             node.getTipo().apply(this);
         }
         outADefinicaoAssinatura(node);
-    }
-
-    public void inAUnicoParametrosAssinatura(AUnicoParametrosAssinatura node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAUnicoParametrosAssinatura(AUnicoParametrosAssinatura node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAUnicoParametrosAssinatura(AUnicoParametrosAssinatura node)
-    {
-        inAUnicoParametrosAssinatura(node);
-        if(node.getParametroAssinatura() != null)
-        {
-            node.getParametroAssinatura().apply(this);
-        }
-        outAUnicoParametrosAssinatura(node);
-    }
-
-    public void inAVariosParametrosAssinatura(AVariosParametrosAssinatura node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAVariosParametrosAssinatura(AVariosParametrosAssinatura node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAVariosParametrosAssinatura(AVariosParametrosAssinatura node)
-    {
-        inAVariosParametrosAssinatura(node);
-        if(node.getParametroAssinatura() != null)
-        {
-            node.getParametroAssinatura().apply(this);
-        }
-        if(node.getParametrosAssinatura() != null)
-        {
-            node.getParametrosAssinatura().apply(this);
-        }
-        outAVariosParametrosAssinatura(node);
     }
 
     public void inAPrimitivoParametroAssinatura(APrimitivoParametroAssinatura node)
@@ -376,52 +292,6 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
             node.getTipo().apply(this);
         }
         outADefinicaoDeclaracaoConstante(node);
-    }
-
-    public void inAUnicoArgumentos(AUnicoArgumentos node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAUnicoArgumentos(AUnicoArgumentos node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAUnicoArgumentos(AUnicoArgumentos node)
-    {
-        inAUnicoArgumentos(node);
-        if(node.getArgumento() != null)
-        {
-            node.getArgumento().apply(this);
-        }
-        outAUnicoArgumentos(node);
-    }
-
-    public void inAVariosArgumentos(AVariosArgumentos node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAVariosArgumentos(AVariosArgumentos node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAVariosArgumentos(AVariosArgumentos node)
-    {
-        inAVariosArgumentos(node);
-        if(node.getArgumento() != null)
-        {
-            node.getArgumento().apply(this);
-        }
-        if(node.getArgumentos() != null)
-        {
-            node.getArgumentos().apply(this);
-        }
-        outAVariosArgumentos(node);
     }
 
     public void inAExpressaoArgumento(AExpressaoArgumento node)
@@ -981,9 +851,13 @@ public class ReversedDepthFirstAdapter extends AnalysisAdapter
     public void caseAChamadaExp(AChamadaExp node)
     {
         inAChamadaExp(node);
-        if(node.getArgumentos() != null)
         {
-            node.getArgumentos().apply(this);
+            List<PArgumento> copy = new ArrayList<PArgumento>(node.getArgumento());
+            Collections.reverse(copy);
+            for(PArgumento e : copy)
+            {
+                e.apply(this);
+            }
         }
         if(node.getIdFuncao() != null)
         {

@@ -86,9 +86,12 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getIdFuncao().apply(this);
         }
-        if(node.getParametros() != null)
         {
-            node.getParametros().apply(this);
+            List<PParametro> copy = new ArrayList<PParametro>(node.getParametro());
+            for(PParametro e : copy)
+            {
+                e.apply(this);
+            }
         }
         if(node.getExp() != null)
         {
@@ -137,52 +140,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
             node.getTipoBooleano().apply(this);
         }
         outABooleanoTipo(node);
-    }
-
-    public void inAUnicoParametros(AUnicoParametros node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAUnicoParametros(AUnicoParametros node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAUnicoParametros(AUnicoParametros node)
-    {
-        inAUnicoParametros(node);
-        if(node.getParametro() != null)
-        {
-            node.getParametro().apply(this);
-        }
-        outAUnicoParametros(node);
-    }
-
-    public void inAVariosParametros(AVariosParametros node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAVariosParametros(AVariosParametros node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAVariosParametros(AVariosParametros node)
-    {
-        inAVariosParametros(node);
-        if(node.getParametros() != null)
-        {
-            node.getParametros().apply(this);
-        }
-        if(node.getParametro() != null)
-        {
-            node.getParametro().apply(this);
-        }
-        outAVariosParametros(node);
     }
 
     public void inAPrimitivoParametro(APrimitivoParametro node)
@@ -253,57 +210,14 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getIdFuncao().apply(this);
         }
-        if(node.getParametrosAssinatura() != null)
         {
-            node.getParametrosAssinatura().apply(this);
+            List<PParametroAssinatura> copy = new ArrayList<PParametroAssinatura>(node.getParametroAssinatura());
+            for(PParametroAssinatura e : copy)
+            {
+                e.apply(this);
+            }
         }
         outADefinicaoAssinatura(node);
-    }
-
-    public void inAUnicoParametrosAssinatura(AUnicoParametrosAssinatura node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAUnicoParametrosAssinatura(AUnicoParametrosAssinatura node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAUnicoParametrosAssinatura(AUnicoParametrosAssinatura node)
-    {
-        inAUnicoParametrosAssinatura(node);
-        if(node.getParametroAssinatura() != null)
-        {
-            node.getParametroAssinatura().apply(this);
-        }
-        outAUnicoParametrosAssinatura(node);
-    }
-
-    public void inAVariosParametrosAssinatura(AVariosParametrosAssinatura node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAVariosParametrosAssinatura(AVariosParametrosAssinatura node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAVariosParametrosAssinatura(AVariosParametrosAssinatura node)
-    {
-        inAVariosParametrosAssinatura(node);
-        if(node.getParametrosAssinatura() != null)
-        {
-            node.getParametrosAssinatura().apply(this);
-        }
-        if(node.getParametroAssinatura() != null)
-        {
-            node.getParametroAssinatura().apply(this);
-        }
-        outAVariosParametrosAssinatura(node);
     }
 
     public void inAPrimitivoParametroAssinatura(APrimitivoParametroAssinatura node)
@@ -375,52 +289,6 @@ public class DepthFirstAdapter extends AnalysisAdapter
             node.getExp().apply(this);
         }
         outADefinicaoDeclaracaoConstante(node);
-    }
-
-    public void inAUnicoArgumentos(AUnicoArgumentos node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAUnicoArgumentos(AUnicoArgumentos node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAUnicoArgumentos(AUnicoArgumentos node)
-    {
-        inAUnicoArgumentos(node);
-        if(node.getArgumento() != null)
-        {
-            node.getArgumento().apply(this);
-        }
-        outAUnicoArgumentos(node);
-    }
-
-    public void inAVariosArgumentos(AVariosArgumentos node)
-    {
-        defaultIn(node);
-    }
-
-    public void outAVariosArgumentos(AVariosArgumentos node)
-    {
-        defaultOut(node);
-    }
-
-    @Override
-    public void caseAVariosArgumentos(AVariosArgumentos node)
-    {
-        inAVariosArgumentos(node);
-        if(node.getArgumentos() != null)
-        {
-            node.getArgumentos().apply(this);
-        }
-        if(node.getArgumento() != null)
-        {
-            node.getArgumento().apply(this);
-        }
-        outAVariosArgumentos(node);
     }
 
     public void inAExpressaoArgumento(AExpressaoArgumento node)
@@ -983,9 +851,12 @@ public class DepthFirstAdapter extends AnalysisAdapter
         {
             node.getIdFuncao().apply(this);
         }
-        if(node.getArgumentos() != null)
         {
-            node.getArgumentos().apply(this);
+            List<PArgumento> copy = new ArrayList<PArgumento>(node.getArgumento());
+            for(PArgumento e : copy)
+            {
+                e.apply(this);
+            }
         }
         outAChamadaExp(node);
     }

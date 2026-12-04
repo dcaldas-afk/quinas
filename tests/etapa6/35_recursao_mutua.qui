@@ -1,0 +1,3 @@
+[booleano Par[numero nn] : [[|| nn == 0 = V || # = Impar[nn - 1]]]]
+[booleano Impar[numero nn] : [[|| nn == 0 = F || # = Par[nn - 1]]]]
+++ [booleano Principal[] : [Par[10]]]

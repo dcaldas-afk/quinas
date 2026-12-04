@@ -1,0 +1,15 @@
+[ numero Max [numero xx | numero yy] : [
+    [
+        || <xx >> yy> = xx
+        || # = yy
+    ]
+  ]
+]
+
+[ numero AplicaOperador [ numero xx | numero yy | numero Op[ numero | numero] ] : 
+      [ Op[xx | yy] ] -- função de alta ordem
+]
+
+++ [numero Principal [] :
+    [AplicaOperador[7 | 5 | Max] ]
+]

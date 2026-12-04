@@ -1,0 +1,4 @@
+[numero Dobro[numero xx] : [xx . 2]]
+[numero Aplica[numero Fn[numero] | numero xx] : [Fn[xx]]]
+[numero Usar[numero Operar[numero Fn[numero] | numero] | numero Fn[numero]] : [Operar[Fn | 3]]]
+++ [numero Principal[] : [Usar[Aplica | Dobro]]]

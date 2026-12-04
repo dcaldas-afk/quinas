@@ -2,13 +2,14 @@
 
 package quinas.node;
 
+import java.util.*;
 import quinas.analysis.*;
 
 @SuppressWarnings("nls")
 public final class AChamadaExp extends PExp
 {
     private TIdFuncao _idFuncao_;
-    private PArgumentos _argumentos_;
+    private final LinkedList<PArgumento> _argumento_ = new LinkedList<PArgumento>();
 
     public AChamadaExp()
     {
@@ -17,12 +18,12 @@ public final class AChamadaExp extends PExp
 
     public AChamadaExp(
         @SuppressWarnings("hiding") TIdFuncao _idFuncao_,
-        @SuppressWarnings("hiding") PArgumentos _argumentos_)
+        @SuppressWarnings("hiding") List<?> _argumento_)
     {
         // Constructor
         setIdFuncao(_idFuncao_);
 
-        setArgumentos(_argumentos_);
+        setArgumento(_argumento_);
 
     }
 
@@ -31,7 +32,7 @@ public final class AChamadaExp extends PExp
     {
         return new AChamadaExp(
             cloneNode(this._idFuncao_),
-            cloneNode(this._argumentos_));
+            cloneList(this._argumento_));
     }
 
     @Override
@@ -65,29 +66,30 @@ public final class AChamadaExp extends PExp
         this._idFuncao_ = node;
     }
 
-    public PArgumentos getArgumentos()
+    public LinkedList<PArgumento> getArgumento()
     {
-        return this._argumentos_;
+        return this._argumento_;
     }
 
-    public void setArgumentos(PArgumentos node)
+    public void setArgumento(List<?> list)
     {
-        if(this._argumentos_ != null)
+        for(PArgumento e : this._argumento_)
         {
-            this._argumentos_.parent(null);
+            e.parent(null);
         }
+        this._argumento_.clear();
 
-        if(node != null)
+        for(Object obj_e : list)
         {
-            if(node.parent() != null)
+            PArgumento e = (PArgumento) obj_e;
+            if(e.parent() != null)
             {
-                node.parent().removeChild(node);
+                e.parent().removeChild(e);
             }
 
-            node.parent(this);
+            e.parent(this);
+            this._argumento_.add(e);
         }
-
-        this._argumentos_ = node;
     }
 
     @Override
@@ -95,7 +97,7 @@ public final class AChamadaExp extends PExp
     {
         return ""
             + toString(this._idFuncao_)
-            + toString(this._argumentos_);
+            + toString(this._argumento_);
     }
 
     @Override
@@ -108,9 +110,8 @@ public final class AChamadaExp extends PExp
             return;
         }
 
-        if(this._argumentos_ == child)
+        if(this._argumento_.remove(child))
         {
-            this._argumentos_ = null;
             return;
         }
 
@@ -127,10 +128,22 @@ public final class AChamadaExp extends PExp
             return;
         }
 
-        if(this._argumentos_ == oldChild)
+        for(ListIterator<PArgumento> i = this._argumento_.listIterator(); i.hasNext();)
         {
-            setArgumentos((PArgumentos) newChild);
-            return;
+            if(i.next() == oldChild)
+            {
+                if(newChild != null)
+                {
+                    i.set((PArgumento) newChild);
+                    newChild.parent(this);
+                    oldChild.parent(null);
+                    return;
+                }
+
+                i.remove();
+                oldChild.parent(null);
+                return;
+            }
         }
 
         throw new RuntimeException("Not a child.");

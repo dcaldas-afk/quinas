@@ -79,17 +79,23 @@ Productions
         exp
         [fim_exp]:col_dir
         [fim_funcao]:col_dir
-        {-> New funcao.definicao(declar_funct, tipo.tipo, id_funcao, lista_parametros.parametros, exp.exp)};
+        {-> New funcao.definicao(
+            declar_funct,
+            tipo.tipo,
+            id_funcao,
+            [lista_parametros.parametro],
+            exp.exp
+        )};
 
     tipo {-> tipo} =
         {numero} tipo_numero {-> New tipo.numero(tipo_numero)}
         | {booleano} tipo_booleano {-> New tipo.booleano(tipo_booleano)};
 
-    lista_parametros {-> parametros} =
+    lista_parametros {-> parametro*} =
         {param_unico} parametro
-            {-> New parametros.unico(parametro.parametro)}
+            {-> [parametro.parametro]}
         | {multi_param} [anteriores]:lista_parametros pipe [atual]:parametro
-            {-> New parametros.varios(anteriores.parametros, atual.parametro)};
+            {-> [anteriores.parametro, atual.parametro]};
 
     parametro {-> parametro} =
         {tipo_id} tipo id {-> New parametro.primitivo(tipo.tipo, id)}
@@ -97,13 +103,17 @@ Productions
 
     assinatura {-> assinatura} =
         tipo id_funcao col_esq parametros_assinatura? col_dir
-        {-> New assinatura.definicao(tipo.tipo, id_funcao, parametros_assinatura.parametros_assinatura)};
+        {-> New assinatura.definicao(
+            tipo.tipo,
+            id_funcao,
+            [parametros_assinatura.parametro_assinatura]
+        )};
 
-    parametros_assinatura {-> parametros_assinatura} =
+    parametros_assinatura {-> parametro_assinatura*} =
         {assinatura_unica} parametro_assinatura
-            {-> New parametros_assinatura.unico(parametro_assinatura.parametro_assinatura)}
+            {-> [parametro_assinatura.parametro_assinatura]}
         | {multi_assinatura} [anteriores]:parametros_assinatura pipe [atual]:parametro_assinatura
-            {-> New parametros_assinatura.varios(anteriores.parametros_assinatura, atual.parametro_assinatura)};
+            {-> [anteriores.parametro_assinatura, atual.parametro_assinatura]};
 
     parametro_assinatura {-> parametro_assinatura} =
         {tipo} tipo {-> New parametro_assinatura.primitivo(tipo.tipo)}
@@ -125,12 +135,16 @@ Productions
 
     chamada {-> exp} =
         id_funcao col_esq lista_args? col_dir
-        {-> New exp.chamada(id_funcao, lista_args.argumentos)};
+        {-> New exp.chamada(
+            id_funcao,
+            [lista_args.argumento]
+        )};
 
-    lista_args {-> argumentos} =
-        {arg_unico} arg {-> New argumentos.unico(arg.argumento)}
+    lista_args {-> argumento*} =
+        {arg_unico} arg
+            {-> [arg.argumento]}
         | {multi_arg} [anteriores]:lista_args pipe [atual]:arg
-            {-> New argumentos.varios(anteriores.argumentos, atual.argumento)};
+            {-> [anteriores.argumento, atual.argumento]};
 
     arg {-> argumento} =
         {arg_comum} exp {-> New argumento.expressao(exp.exp)}
@@ -213,31 +227,24 @@ Productions
         | {guarda} P.guarda {-> guarda.exp}
         | {par} par_esq exp_ou par_dir {-> exp_ou.exp};
 
+
 Abstract Syntax Tree
     programa =
         {raiz} funcao+;
 
     funcao =
-        {definicao} declar_funct? tipo id_funcao parametros? exp;
+        {definicao} declar_funct? tipo id_funcao parametro* exp;
 
     tipo =
         {numero} tipo_numero
         | {booleano} tipo_booleano;
-
-    parametros =
-        {unico} parametro
-        | {varios} parametros parametro;
 
     parametro =
         {primitivo} tipo id
         | {funcao} assinatura;
 
     assinatura =
-        {definicao} tipo id_funcao parametros_assinatura?;
-
-    parametros_assinatura =
-        {unico} parametro_assinatura
-        | {varios} parametros_assinatura parametro_assinatura;
+        {definicao} tipo id_funcao parametro_assinatura*;
 
     parametro_assinatura =
         {primitivo} tipo
@@ -245,10 +252,6 @@ Abstract Syntax Tree
 
     declaracao_constante =
         {definicao} tipo id_const exp;
-
-    argumentos =
-        {unico} argumento
-        | {varios} argumentos argumento;
 
     argumento =
         {expressao} exp
@@ -278,5 +281,5 @@ Abstract Syntax Tree
         | {identificador} id
         | {constante} id_const
         | {bloco} declaracao_constante+ exp
-        | {chamada} id_funcao argumentos?
+        | {chamada} id_funcao argumento*
         | {guarda} clausula+ exp;

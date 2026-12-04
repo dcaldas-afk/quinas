@@ -1,0 +1,342 @@
+[
+  {
+    "arquivo": "01_aritmetica.qui",
+    "saida": "16",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "02_recursao.qui",
+    "saida": "120",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "03_chamada_posterior.qui",
+    "saida": "4",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "04_constantes.qui",
+    "saida": "10",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "05_blocos.qui",
+    "saida": "5",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "06_nativas.qui",
+    "saida": "2",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "07_booleanos.qui",
+    "saida": "V",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "08_alta_ordem.qui",
+    "saida": "12",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "09_assinatura_aninhada.qui",
+    "saida": "6",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "10_assinatura_vazia.qui",
+    "saida": "3",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "11_sombreamento.qui",
+    "saida": "3",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "12_nativa_como_arg.qui",
+    "saida": "0",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0
+  },
+  {
+    "arquivo": "13_binario.qui",
+    "saida": "7",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "14_div_real.qui",
+    "saida": "2.5",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "15_div_int.qui",
+    "saida": "-2",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "16_div_int_mista.qui",
+    "saida": "2",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "17_resto_int.qui",
+    "saida": "-1",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "18_resto_real.qui",
+    "saida": "1.5",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "19_potencia.qui",
+    "saida": "512",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "20_menos_potencia.qui",
+    "saida": "-4",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "21_expoente_negativo.qui",
+    "saida": "0.125",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "22_igualdade_booleanos.qui",
+    "saida": "F",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "23_igualdade_inteiros_grandes.qui",
+    "saida": "F",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "24_and_curto.qui",
+    "saida": "F",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "25_or_curto.qui",
+    "saida": "V",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "26_guarda_curta.qui",
+    "saida": "42",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "27_guarda_aninhada.qui",
+    "saida": "8",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "28_bloco_operando.qui",
+    "saida": "8",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "29_zero_a_esquerda.qui",
+    "saida": "10",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "30_entrada_numero.qui",
+    "saida": "7.5",
+    "entrada": "0b101 2,5\n",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "31_entrada_booleano.qui",
+    "saida": "F",
+    "entrada": "V\n",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "32_entrada_funcional.qui",
+    "saida": "10",
+    "entrada": "Dobro 5\n",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "33_entrada_nativa.qui",
+    "saida": "1",
+    "entrada": "Cosseno 0\n",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "34_entrada_funcional_invalida.qui",
+    "saida": "",
+    "entrada": "Inexistente 5\n",
+    "etapa": "executar",
+    "retorno": 5,
+    "diagnostico": "assinatura incompativel"
+  },
+  {
+    "arquivo": "35_recursao_mutua.qui",
+    "saida": "V",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "36_tipo_dinamico.qui",
+    "saida": "5.5",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "37_sombreamento_funcional.qui",
+    "saida": "1",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 0,
+    "diagnostico": ""
+  },
+  {
+    "arquivo": "38_div_zero.qui",
+    "saida": "",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 5,
+    "diagnostico": "divisao por zero"
+  },
+  {
+    "arquivo": "39_overflow.qui",
+    "saida": "",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 5,
+    "diagnostico": "overflow inteiro"
+  },
+  {
+    "arquivo": "40_dominio.qui",
+    "saida": "",
+    "entrada": "",
+    "etapa": "executar",
+    "retorno": 5,
+    "diagnostico": "fora do dominio"
+  },
+  {
+    "arquivo": "41_erro_semantico.qui",
+    "saida": "",
+    "entrada": "",
+    "etapa": "geracao",
+    "retorno": 3,
+    "diagnostico": "RESULTADO=ERRO_SEMANTICO"
+  },
+  {
+    "arquivo": "42_erro_sintatico.qui",
+    "saida": "",
+    "entrada": "",
+    "etapa": "geracao",
+    "retorno": 2,
+    "diagnostico": "RESULTADO=ERRO_SINTATICO"
+  },
+  {
+    "arquivo": "43_erro_lexico.qui",
+    "saida": "",
+    "entrada": "",
+    "etapa": "geracao",
+    "retorno": 1,
+    "diagnostico": "RESULTADO=ERRO_LEXICO"
+  },
+  {
+    "arquivo": "44_literal_fora.qui",
+    "saida": "",
+    "entrada": "",
+    "etapa": "geracao",
+    "retorno": 4,
+    "diagnostico": "Literal inteiro fora de int64"
+  }
+]

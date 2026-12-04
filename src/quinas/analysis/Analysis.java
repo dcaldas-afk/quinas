@@ -16,18 +16,12 @@ public interface Analysis extends Switch
     void caseADefinicaoFuncao(ADefinicaoFuncao node);
     void caseANumeroTipo(ANumeroTipo node);
     void caseABooleanoTipo(ABooleanoTipo node);
-    void caseAUnicoParametros(AUnicoParametros node);
-    void caseAVariosParametros(AVariosParametros node);
     void caseAPrimitivoParametro(APrimitivoParametro node);
     void caseAFuncaoParametro(AFuncaoParametro node);
     void caseADefinicaoAssinatura(ADefinicaoAssinatura node);
-    void caseAUnicoParametrosAssinatura(AUnicoParametrosAssinatura node);
-    void caseAVariosParametrosAssinatura(AVariosParametrosAssinatura node);
     void caseAPrimitivoParametroAssinatura(APrimitivoParametroAssinatura node);
     void caseAFuncaoParametroAssinatura(AFuncaoParametroAssinatura node);
     void caseADefinicaoDeclaracaoConstante(ADefinicaoDeclaracaoConstante node);
-    void caseAUnicoArgumentos(AUnicoArgumentos node);
-    void caseAVariosArgumentos(AVariosArgumentos node);
     void caseAExpressaoArgumento(AExpressaoArgumento node);
     void caseAFuncaoArgumento(AFuncaoArgumento node);
     void caseACasoClausula(ACasoClausula node);

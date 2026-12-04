@@ -1,0 +1,3 @@
+[numero Valor[] : [1]]
+[numero Dobro[numero xx] : [xx . 2]]
+++ [numero Principal[] : [Dobro[Valor]]]
